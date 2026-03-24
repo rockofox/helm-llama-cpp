@@ -6,18 +6,18 @@ replicaCount: 2
 
 image:
   #  repository: "local/llama.cpp"
-  repository: "ghcr.io/ggerganov/llama.cpp"
+  repository: "ghcr.io/ggml-org/llama.cpp"
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "server-60cdf40cc32f0ad4cb11e0ca8fd38f3b93d8d640"
+  tag: "server"
 
 llama:
-  args:
-    model: "/models/gemma-2b-it-q4_k_m.gguf"
-    hf-repo: "lmstudio-ai/gemma-2b-it-GGUF"
-    hf-file: "gemma-2b-it-q4_k_m.gguf"
-    n-predict: "-1"
-    parallel: "2"
+  args: {}
+    # model: "/models/gemma-2b-it-q4_k_m.gguf"
+    # hf-repo: "lmstudio-ai/gemma-2b-it-GGUF"
+    # hf-file: "gemma-2b-it-q4_k_m.gguf"
+    # n-predict: "-1"
+    # parallel: "2"
 
 storageAllocation: 2Gi
 imagePullSecrets: []
@@ -41,6 +41,9 @@ securityContext: {}
 service:
   type: ClusterIP
   port: 80
+  ipFamilyPolicy: SingleStack
+  ipFamilies:
+    - IPv4
 
 ingress:
   enabled: true
@@ -110,3 +113,7 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+env: []
+
+strategy: {}

@@ -6,6 +6,8 @@ metadata:
     {{- include "llama-cpp.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  strategy:
+    {{- toYaml .Values.strategy | nindent 4 }}
   selector:
     matchLabels:
       {{- include "llama-cpp.selectorLabels" . | nindent 6 }}
@@ -47,7 +49,8 @@ spec:
             - "--{{ $key }}"
               {{- end }}
           {{- end }}
-
+          env:
+            {{- toYaml .Values.env | nindent 12 }}
           ports:
             - name: http
               containerPort: {{ .Values.service.port }}
